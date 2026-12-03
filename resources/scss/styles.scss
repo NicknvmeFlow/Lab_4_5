@@ -1,0 +1,121 @@
+@use "sass:color";
+
+// 1. Функции и переменные Bootstrap
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+
+// 2. Переменные цветовой схемы из ЛР №1
+$primary-blue: #1890ff;
+$primary-blue-dark: #0073e6;
+$badge-bg: #d6e4ff;
+$header-bg-lab: #f5f5f5;
+$border-color-lab: #d9d9d9;
+$text-muted-lab: #333333;
+
+// 3. Переопределяем стандартные переменные Bootstrap
+$primary: $primary-blue;
+$body-bg: #ffffff;
+$body-color: #000000;
+$border-color: $border-color-lab;
+$font-family-sans-serif: Arial, Helvetica, sans-serif;
+$border-radius: 4px;
+$border-radius-sm: 4px;
+$border-radius-lg: 4px;
+
+// 4. Свой breakpoint для широкого экрана (расширенный уровень)
+$grid-breakpoints: map-merge(
+  $grid-breakpoints,
+  (wide: 1500px)
+);
+$container-max-widths: map-merge(
+  $container-max-widths,
+  (wide: 1400px)
+);
+
+// 5. Maps, mixins и весь Bootstrap
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/bootstrap";
+
+// ==================================================
+// 6. Авторские стили, перенесённые из ЛР №1
+// ==================================================
+
+html {
+  font-size: 14.4px; 
+}
+
+.lab-navbar {
+  background-color: $header-bg-lab;
+  border: 1px solid $border-color-lab;
+  margin-top: 20px;
+  margin-bottom: 40px;
+}
+
+.navbar-logo {
+  width: 32px;
+  height: 32px;
+  background-color: $primary-blue;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-title {
+  font-size: 14px;
+}
+
+.player-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  background-color: $badge-bg;
+  color: #000000;
+  padding: 3px 8px;
+  font-size: 12px;
+  border: 1px solid color.adjust($primary-blue, $lightness: 25%);
+}
+
+.card-img-holder {
+  position: relative;
+  height: 180px;
+  border: 1px solid $border-color-lab;
+  background-color: #fafafa;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.card-text-muted {
+  font-size: 13px;
+  color: $text-muted-lab;
+}
+
+.lab-footer {
+  padding: 20px 0;
+  margin-top: 40px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: right;
+  border-top: 2px solid $border-color-lab;
+}
+
+.player-image-preview {
+  max-height: 180px;
+  object-fit: cover;
+}
+
+@include media-breakpoint-up(wide) {
+  .card-img-holder {
+    height: 240px;
+  }
+}
