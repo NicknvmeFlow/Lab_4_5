@@ -138,6 +138,27 @@ class PlayerController extends Controller
             ->with('success', 'Теннисистка восстановлена.');
     }
 
+    /**
+     * Восстанавливает все записи из корзины. Действие доступно только администраторам.
+     */
+    public function restoreAll()
+    {
+        Gate::authorize('view-trashed-players');
+
+        $players = Player::onlyTrashed()->get();
+        $restoredCount = 0;
+
+        foreach ($players as $player) {
+            if ($player->restore()) {
+                $restoredCount++;
+            }
+        }
+
+        return redirect()
+            ->route('players.trashed')
+            ->with('success', 'Восстановлено записей: '.$restoredCount.'.');
+    }
+
     public function forceDestroy(Player $player)
     {
         Gate::authorize('force-delete-player', $player);
@@ -149,6 +170,31 @@ class PlayerController extends Controller
         return redirect()
             ->route('players.trashed')
             ->with('success', 'Теннисистка удалена окончательно.');
+    }
+
+    /**
+     * Окончательно удаляет все записи из корзины и их изображения.
+     * Действие доступно только администраторам.
+     */
+    public function forceDestroyAll()
+    {
+        Gate::authorize('view-trashed-players');
+
+        $players = Player::onlyTrashed()->get();
+        $deletedCount = 0;
+
+        foreach ($players as $player) {
+            $image = $player->image;
+
+            if ($player->forceDelete()) {
+                $this->images->delete($image);
+                $deletedCount++;
+            }
+        }
+
+        return redirect()
+            ->route('players.trashed')
+            ->with('success', 'Окончательно удалено записей: '.$deletedCount.'.');
     }
 
     /**

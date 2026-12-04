@@ -13,6 +13,35 @@
     @if ($players->isEmpty())
         <div class="alert alert-info">Корзина пуста.</div>
     @else
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+            <span class="text-muted">Записей в корзине: {{ $players->count() }}</span>
+
+            <div class="d-flex flex-wrap gap-2">
+                <form action="{{ route('players.restore-all') }}" method="POST" class="m-0">
+                    @csrf
+                    @method('PATCH')
+
+                    <button type="submit" class="btn btn-success">
+                        Восстановить всё
+                    </button>
+                </form>
+
+                <form
+                    action="{{ route('players.force-destroy-all') }}"
+                    method="POST"
+                    class="m-0"
+                    onsubmit="return confirm('Окончательно удалить ВСЕ записи из корзины? Это действие нельзя отменить.');"
+                >
+                    @csrf
+                    @method('DELETE')
+
+                    <button type="submit" class="btn btn-danger">
+                        Удалить всё окончательно
+                    </button>
+                </form>
+            </div>
+        </div>
+
         <div class="table-responsive">
             <table class="table table-striped align-middle">
                 <thead>

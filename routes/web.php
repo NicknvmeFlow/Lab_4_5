@@ -36,6 +36,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/admin/players/{player}/force-delete', [PlayerController::class, 'forceDestroy'])
         ->withTrashed()
         ->name('players.force-destroy');
+    Route::patch('/admin/players/restore-all', [PlayerController::class, 'restoreAll'])
+        ->name('players.restore-all');
+    Route::delete('/admin/players/force-delete-all', [PlayerController::class, 'forceDestroyAll'])
+        ->name('players.force-destroy-all');
 
     Route::resource('players', PlayerController::class);
 });
