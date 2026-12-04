@@ -50,13 +50,7 @@
                             <label for="remember_me" class="form-check-label">Запомнить меня</label>
                         </div>
 
-                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                            @if (Route::has('password.request'))
-                                <a href="{{ route('password.request') }}" class="small">
-                                    Забыли пароль?
-                                </a>
-                            @endif
-
+                        <div class="d-flex justify-content-end">
                             <button type="submit" class="btn btn-primary">Войти</button>
                         </div>
                     </form>
