@@ -265,11 +265,7 @@ if (playerForm) {
             touched.add(field);
         }
 
-        const eventName = field.type === 'file' || field.type === 'date' || field.tagName === 'SELECT'
-            ? 'change'
-            : 'input';
-
-        field.addEventListener(eventName, () => {
+        const handler = () => {
             touched.add(field);
 
             if (field === fields.name) {
@@ -282,7 +278,11 @@ if (playerForm) {
                 validateRelatedDates();
                 updateDateLimits();
             }
-        });
+        };
+
+        const events = field.type === 'file' ? ['change'] : ['input', 'change'];
+
+        events.forEach(eventName => field.addEventListener(eventName, handler));
 
         field.addEventListener('blur', () => {
             touched.add(field);
@@ -323,6 +323,142 @@ if (playerForm) {
 
     updateDateLimits();
 }
+
+// Мгновенная проверка форм авторизации и комментариев.
+function setupSimpleValidation(form, rules) {
+    if (!form) return;
+
+    const fields = Array.from(form.querySelectorAll('input, textarea'))
+        .filter(field => rules[field.name]);
+
+    function setError(field, message) {
+        const errorElement = form.querySelector(`[data-error-for="${field.name}"]`);
+
+        field.classList.toggle('is-invalid', Boolean(message));
+
+        if (errorElement) {
+            errorElement.textContent = message;
+        }
+    }
+
+    function validate(field) {
+        if (!field) return true;
+
+        const message = rules[field.name](field.value.trim(), form) || '';
+
+        setError(field, message);
+
+        return !message;
+    }
+
+    fields.forEach(field => {
+        const handler = () => {
+            validate(field);
+
+            if (field.name === 'password') {
+                validate(form.querySelector('[name="password_confirmation"]'));
+            }
+        };
+
+        field.addEventListener('input', handler);
+        field.addEventListener('change', handler);
+        field.addEventListener('blur', handler);
+    });
+
+    form.addEventListener('submit', event => {
+        let isValid = true;
+
+        fields.forEach(field => {
+            if (!validate(field)) {
+                isValid = false;
+            }
+        });
+
+        if (!isValid) {
+            event.preventDefault();
+
+            const firstInvalid = form.querySelector('.is-invalid');
+
+            if (firstInvalid) {
+                firstInvalid.focus();
+            }
+        }
+    });
+}
+
+const requiredText = message => value => (value === '' ? message : '');
+
+const emailText = value => {
+    if (value === '') return 'Введите e-mail.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Введите корректный e-mail.';
+
+    return '';
+};
+
+const passwordText = (value, form) => {
+    if (value === '') return 'Введите пароль.';
+
+    const min = Number(form.dataset.passwordMin || 0);
+
+    if (min && value.length < min) {
+        return `Пароль должен содержать минимум ${min} символов.`;
+    }
+
+    return '';
+};
+
+const confirmationText = (value, form) => {
+    if (value === '') return 'Подтвердите пароль.';
+
+    const password = form.querySelector('[name="password"]');
+
+    if (password && value !== password.value.trim()) return 'Пароли не совпадают.';
+
+    return '';
+};
+
+setupSimpleValidation(document.getElementById('loginForm'), {
+    email: emailText,
+    password: requiredText('Введите пароль.'),
+});
+
+setupSimpleValidation(document.getElementById('registerForm'), {
+    name: value => {
+        if (value === '') return 'Введите имя.';
+        if (value.length < 2) return 'Имя должно содержать минимум 2 символа.';
+
+        return '';
+    },
+    username: value => {
+        if (value === '') return 'Придумайте имя пользователя.';
+        if (!/^[A-Za-z0-9_-]+$/.test(value)) {
+            return 'Только латинские буквы, цифры, дефис и подчёркивание.';
+        }
+
+        return '';
+    },
+    email: emailText,
+    password: passwordText,
+    password_confirmation: confirmationText,
+});
+
+setupSimpleValidation(document.getElementById('forgotPasswordForm'), {
+    email: emailText,
+});
+
+setupSimpleValidation(document.getElementById('resetPasswordForm'), {
+    email: emailText,
+    password: passwordText,
+    password_confirmation: confirmationText,
+});
+
+setupSimpleValidation(document.getElementById('confirmPasswordForm'), {
+    password: requiredText('Введите пароль.'),
+});
+
+setupSimpleValidation(document.getElementById('commentForm'), {
+    body: requiredText('Введите текст комментария.'),
+});
 
 // Подтверждение удаления теннисистки через Bootstrap Modal.
 const deleteModalElement = document.getElementById('deletePlayerModal');

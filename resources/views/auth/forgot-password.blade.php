@@ -18,7 +18,7 @@
                         <div class="alert alert-success">{{ session('status') }}</div>
                     @endif
 
-                    <form method="POST" action="{{ route('password.email') }}">
+                    <form id="forgotPasswordForm" method="POST" action="{{ route('password.email') }}" novalidate>
                         @csrf
 
                         <div class="mb-4">
@@ -32,9 +32,7 @@
                                 required
                                 autofocus
                             >
-                            @error('email')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                            <div class="invalid-feedback" data-error-for="email">@error('email'){{ $message }}@enderror</div>
                         </div>
 
                         <button type="submit" class="btn btn-primary">

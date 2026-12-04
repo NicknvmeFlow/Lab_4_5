@@ -10,7 +10,7 @@
                 <div class="card-body p-4">
                     <h1 class="h3 mb-4">Регистрация</h1>
 
-                    <form method="POST" action="{{ route('register') }}">
+                    <form id="registerForm" method="POST" action="{{ route('register') }}" novalidate data-password-min="8">
                         @csrf
 
                         <div class="mb-3">
@@ -25,13 +25,11 @@
                                 autofocus
                                 autocomplete="name"
                             >
-                            @error('name')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                            <div class="invalid-feedback" data-error-for="name">@error('name'){{ $message }}@enderror</div>
                         </div>
 
                         <div class="mb-3">
-                            <label for="username" class="form-label">Имя пользователя (username)</label>
+                            <label for="username" class="form-label">Имя пользователя (латиницей)</label>
                             <input
                                 id="username"
                                 type="text"
@@ -44,11 +42,9 @@
                                 title="Только латинские буквы, цифры, дефис и подчёркивание"
                             >
                             <div class="form-text">
-                                Используется в адресе списка: /users/username
+                                Используется в адресе списка: /users/ваш-логин
                             </div>
-                            @error('username')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                            <div class="invalid-feedback" data-error-for="username">@error('username'){{ $message }}@enderror</div>
                         </div>
 
                         <div class="mb-3">
@@ -62,9 +58,7 @@
                                 required
                                 autocomplete="username"
                             >
-                            @error('email')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                            <div class="invalid-feedback" data-error-for="email">@error('email'){{ $message }}@enderror</div>
                         </div>
 
                         <div class="mb-3">
@@ -77,9 +71,7 @@
                                 required
                                 autocomplete="new-password"
                             >
-                            @error('password')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                            <div class="invalid-feedback" data-error-for="password">@error('password'){{ $message }}@enderror</div>
                         </div>
 
                         <div class="mb-4">
@@ -92,6 +84,7 @@
                                 required
                                 autocomplete="new-password"
                             >
+                            <div class="invalid-feedback" data-error-for="password_confirmation"></div>
                         </div>
 
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">

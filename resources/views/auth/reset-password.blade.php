@@ -10,7 +10,7 @@
                 <div class="card-body p-4">
                     <h1 class="h3 mb-4">Смена пароля</h1>
 
-                    <form method="POST" action="{{ route('password.store') }}">
+                    <form id="resetPasswordForm" method="POST" action="{{ route('password.store') }}" novalidate data-password-min="8">
                         @csrf
 
                         <input type="hidden" name="token" value="{{ $request->route('token') }}">
@@ -27,9 +27,7 @@
                                 autofocus
                                 autocomplete="username"
                             >
-                            @error('email')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                            <div class="invalid-feedback" data-error-for="email">@error('email'){{ $message }}@enderror</div>
                         </div>
 
                         <div class="mb-3">
@@ -42,9 +40,7 @@
                                 required
                                 autocomplete="new-password"
                             >
-                            @error('password')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                            <div class="invalid-feedback" data-error-for="password">@error('password'){{ $message }}@enderror</div>
                         </div>
 
                         <div class="mb-4">
@@ -57,6 +53,7 @@
                                 required
                                 autocomplete="new-password"
                             >
+                            <div class="invalid-feedback" data-error-for="password_confirmation"></div>
                         </div>
 
                         <button type="submit" class="btn btn-primary">Сохранить пароль</button>

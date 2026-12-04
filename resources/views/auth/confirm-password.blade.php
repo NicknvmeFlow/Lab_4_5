@@ -14,7 +14,7 @@
                         Это защищённый раздел. Подтвердите пароль, чтобы продолжить.
                     </p>
 
-                    <form method="POST" action="{{ route('password.confirm') }}">
+                    <form id="confirmPasswordForm" method="POST" action="{{ route('password.confirm') }}" novalidate>
                         @csrf
 
                         <div class="mb-4">
@@ -27,9 +27,7 @@
                                 required
                                 autocomplete="current-password"
                             >
-                            @error('password')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                            <div class="invalid-feedback" data-error-for="password">@error('password'){{ $message }}@enderror</div>
                         </div>
 
                         <button type="submit" class="btn btn-primary">Подтвердить</button>

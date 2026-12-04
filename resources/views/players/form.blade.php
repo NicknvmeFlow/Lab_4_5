@@ -15,6 +15,7 @@
         action="{{ isset($player) ? route('players.update', $player) : route('players.store') }}"
         method="POST"
         enctype="multipart/form-data"
+        novalidate
     >
         @csrf
 

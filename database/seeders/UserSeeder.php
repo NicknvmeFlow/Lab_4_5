@@ -30,5 +30,27 @@ class UserSeeder extends Seeder
                 'email_verified_at' => now(),
             ]
         );
+
+        User::query()->updateOrCreate(
+            ['email' => 'anna@example.com'],
+            [
+                'name' => 'Анна Смирнова',
+                'username' => 'anna',
+                'password' => 'password',
+                'is_admin' => false,
+                'email_verified_at' => now(),
+            ]
+        );
+
+        User::query()->updateOrCreate(
+            ['email' => 'olga@example.com'],
+            [
+                'name' => 'Ольга Петрова',
+                'username' => 'olga',
+                'password' => 'password',
+                'is_admin' => false,
+                'email_verified_at' => now(),
+            ]
+        );
     }
 }

@@ -14,7 +14,7 @@
                         <div class="alert alert-success">{{ session('status') }}</div>
                     @endif
 
-                    <form method="POST" action="{{ route('login') }}">
+                    <form id="loginForm" method="POST" action="{{ route('login') }}" novalidate>
                         @csrf
 
                         <div class="mb-3">
@@ -29,9 +29,7 @@
                                 autofocus
                                 autocomplete="username"
                             >
-                            @error('email')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                            <div class="invalid-feedback" data-error-for="email">@error('email'){{ $message }}@enderror</div>
                         </div>
 
                         <div class="mb-3">
@@ -44,9 +42,7 @@
                                 required
                                 autocomplete="current-password"
                             >
-                            @error('password')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                            <div class="invalid-feedback" data-error-for="password">@error('password'){{ $message }}@enderror</div>
                         </div>
 
                         <div class="form-check mb-4">

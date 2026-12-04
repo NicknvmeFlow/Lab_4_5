@@ -49,6 +49,13 @@ class PlayerCrudTest extends TestCase
             ->assertSee('<option value="Германия"', false);
     }
 
+    public function test_player_form_disables_native_browser_validation(): void
+    {
+        $this->get(route('players.create'))
+            ->assertOk()
+            ->assertSee('novalidate', false);
+    }
+
     public function test_player_can_be_created_with_resized_png_image(): void
     {
         $response = $this->post(route('players.store'), $this->validPayload([

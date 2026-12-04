@@ -139,7 +139,7 @@
             <div class="card-body">
                 <h3 class="h5 mb-3">Добавить комментарий</h3>
 
-                <form action="{{ route('comments.store', $player) }}" method="POST">
+                <form id="commentForm" action="{{ route('comments.store', $player) }}" method="POST" novalidate>
                     @csrf
 
                     <div class="mb-3">
@@ -152,9 +152,7 @@
                             class="form-control @error('body') is-invalid @enderror"
                             required
                         >{{ old('body') }}</textarea>
-                        @error('body')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
+                        <div class="invalid-feedback" data-error-for="body">@error('body'){{ $message }}@enderror</div>
                     </div>
 
                     <button type="submit" class="btn btn-primary">
